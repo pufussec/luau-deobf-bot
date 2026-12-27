@@ -1,0 +1,22 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    init: true
+
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m
+
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - ./engines:/app/engines:ro
+
+    mem_limit: 1g
+    cpus: 1
+    pids_limit: 100
+
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

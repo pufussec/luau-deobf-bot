@@ -1,0 +1,5 @@
+node_modules/
+engines/*
+!engines/.gitkeep
+config.json
+*.log

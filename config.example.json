@@ -1,0 +1,25 @@
+{
+  "token": "",
+  "channels": [],
+  "prefix": ".",
+  "luau": "luau",
+  "fetch": false,
+  "jobs": 2,
+  "queue": 6,
+  "cooldown": 5,
+  "maxMb": 5,
+  "engines": [
+    {
+      "name": "prometheus",
+      "match": ["wearedevs\\.net/obfuscator", "prometheus"],
+      "run": ["node", "engines/prometheus/bin/pdeobf.js", "{in}", "-o", "{out}", "-q"],
+      "seconds": 60
+    },
+    {
+      "name": "luraph",
+      "match": ["luraph obfuscator v1[45]"],
+      "run": ["node", "engines/luraph/deob.js", "{in}", "-o", "{out}", "--timeout", "90"],
+      "seconds": 100
+    }
+  ]
+}
